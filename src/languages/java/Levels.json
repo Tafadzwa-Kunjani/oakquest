@@ -1,0 +1,711 @@
+{
+  "_comment": "OakQuest Adventure — level data extracted from OakQuest_3Games_65__3_.html. No logic. Data only.",
+  "tileKey": {
+    ".": "grass (walkable)",
+    "t": "tree (wall)",
+    "p": "path (walkable)",
+    "f": "dungeon floor (walkable)",
+    "F": "dungeon wall",
+    "S": "sand (walkable)",
+    "R": "desert wall",
+    "L": "lava (instant kill)",
+    "X": "spike trap (instant kill)",
+    "H": "hero start — replaced with floor tile on level init",
+    "N": "NPC frog — replaced with path tile on level init",
+    "E": "goblin enemy, 2 HP — replaced with floor tile on level init",
+    "O": "ogre enemy,  4 HP — replaced with floor tile on level init",
+    "C": "coin pickup",
+    "K": "key pickup",
+    "T": "treasure chest (goal tile)",
+    "D": "locked door — requires one key to pass",
+    " ": "void (impassable)"
+  },
+  "worlds": [
+    {
+      "id": 1,
+      "name": "The Whispering Forest",
+      "icon": "🌲",
+      "description": "Begin your journey. Meet Ribbit the frog mentor and learn real Java code.",
+      "theme": "forest",
+      "levels": [
+        {
+          "id": 1,
+          "title": "Hello Frog",
+          "concept": "hero.say()",
+          "map": [
+            "ttttttttttttttttttttt",
+            "t...................tt",
+            "t.ppppppppppppppppp.t",
+            "t.pH.....N......T..p.t",
+            "t.ppppppppppppppppp.t",
+            "t...................tt",
+            "ttttttttttttttttttttt"
+          ],
+          "objective": "Walk right to Ribbit the frog, greet him with hero.say(\"Hello frog\"), then reach the treasure chest!",
+          "api": "hero.moveRight();         // step right\nhero.say(\"Hello frog\");   // speak to Ribbit",
+          "hint": "Move right 6 times to reach Ribbit, say hello, then move right 5 more to the treasure!",
+          "starterCode": "public class MyHero {\n    public static void main(String[] args) {\n\n        // Walk to Ribbit (6 steps right)\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n\n        // Greet the frog!\n        hero.say(\"Hello frog\");\n\n        // Reach the treasure (5 steps right)\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n\n    }\n}",
+          "rewards": {
+            "xp": 80,
+            "gold": 15
+          },
+          "winCondition": {
+            "requiresSay": true
+          },
+          "dialogue": {
+            "before": [
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "Halt, young coder! I am Ribbit, keeper of the Whispering Forest."
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "In this forest, your hero speaks JAVA — a language of commands."
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "First lesson: hero.say() lets your hero speak. Try it like this:"
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "  hero.say(\"Hello frog\");"
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "Walk to me, then write that command inside main(). Press RUN!"
+              }
+            ],
+            "win": [
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "Magnificent! You made your hero speak — that is your first command!"
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "Remember: hero.say(\"text\") prints any message you choose."
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "Goblins have stolen the magical gems. Only a coder can stop them!"
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "I shall guide you through every lesson. Onwards, brave coder!"
+              }
+            ]
+          },
+          "lesson": {
+            "title": "Lesson 1: Speaking to the World",
+            "concept": "hero.say()",
+            "explanation": "hero.say() is a COMMAND. Commands tell your hero what to do. Every command ends with a semicolon ;",
+            "exampleCode": "hero.say(\"Hello frog\");",
+            "goal": "Make your hero say something by calling hero.say()",
+            "tip": "Put your command INSIDE the curly braces {} of main()"
+          }
+        },
+        {
+          "id": 2,
+          "title": "The Winding Path",
+          "concept": "All 4 Directions",
+          "map": [
+            "ttttttttttttttttttttt",
+            "tH.ppppppp...........t",
+            "t..p.......p.........t",
+            "t..p.......pppppppp..t",
+            "t..p................p.t",
+            "t..pppppppp.........p.t",
+            "t..........p......Tp..t",
+            "t..........pppppppppp.t",
+            "ttttttttttttttttttttttt"
+          ],
+          "objective": "Navigate the twisting path using all four movement directions!",
+          "api": "hero.moveRight();\nhero.moveLeft();\nhero.moveUp();\nhero.moveDown();",
+          "hint": "Follow the path: right 3, down 2, right 4, up 2, right 3 to the chest!",
+          "starterCode": "public class MyHero {\n    public static void main(String[] args) {\n\n        // Navigate the winding path!\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveDown();\n        hero.moveDown();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveUp();\n        hero.moveUp();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n\n    }\n}",
+          "rewards": {
+            "xp": 90,
+            "gold": 18
+          },
+          "winCondition": {},
+          "dialogue": {
+            "before": [
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "Lesson 2: Movement! Your hero knows 4 directions."
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "hero.moveRight();  hero.moveLeft();"
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "hero.moveUp();     hero.moveDown();"
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "Each command moves ONE step. Write them one per line!"
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "TIP: Use the ↑ ↓ ← → Quick Insert buttons to add commands fast!"
+              }
+            ],
+            "win": [
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "Well navigated! You controlled your hero with movement commands."
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "A sequence of commands runs one after another — that is PROGRAMMING!"
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "Next: collecting items. Reach the gems and the treasure awaits!"
+              }
+            ]
+          },
+          "lesson": {
+            "title": "Lesson 2: Movement Commands",
+            "concept": "moveRight / moveLeft / moveUp / moveDown",
+            "explanation": "Movement commands tell your hero which direction to step. Each call moves one tile.",
+            "exampleCode": "hero.moveRight();\nhero.moveRight();\nhero.moveDown();",
+            "goal": "Navigate to the treasure using movement commands",
+            "tip": "Count the tiles between your hero and the goal — you need that many move commands!"
+          }
+        },
+        {
+          "id": 3,
+          "title": "Gem Collector",
+          "concept": "hero.collect()",
+          "map": [
+            "ttttttttttttttttttttttttt",
+            "t.......................tt",
+            "t.ppppppppppppppppppp..tt",
+            "t.pH..C...C...C...C..T.p.t",
+            "t.ppppppppppppppppppp..tt",
+            "t.......................tt",
+            "ttttttttttttttttttttttttt"
+          ],
+          "objective": "Collect all 4 magical gems then reach the treasure chest!",
+          "api": "hero.moveRight();\nhero.collect();  // pick up item on this tile",
+          "hint": "Walk onto each gem and call hero.collect(); before moving on!",
+          "starterCode": "public class MyHero {\n    public static void main(String[] args) {\n\n        // Collect all 4 magical gems!\n        hero.moveRight();\n        hero.moveRight();\n        hero.collect();\n\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.collect();\n\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.collect();\n\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.collect();\n\n        // Reach the treasure!\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n\n    }\n}",
+          "rewards": {
+            "xp": 100,
+            "gold": 20
+          },
+          "winCondition": {
+            "coinsRequired": 4
+          },
+          "dialogue": {
+            "before": [
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "Lesson 3: Sequences and hero.collect()!"
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "A SEQUENCE is a list of commands that run in order."
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "When you stand on a gem, call:  hero.collect();"
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "Plan your path: move to each gem, collect, then reach the chest!"
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "TIP: Read your code TOP to BOTTOM — that is the order it runs."
+              }
+            ],
+            "win": [
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "All gems collected! You wrote a perfect sequence of commands!"
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "Sequences are the foundation of ALL programs. Well done!"
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "Coming up: your first enemy encounter. Time to learn hero.attack()!"
+              }
+            ]
+          },
+          "lesson": {
+            "title": "Lesson 3: Sequences",
+            "concept": "hero.collect() + sequences",
+            "explanation": "Programs run line by line, from top to bottom. This is called a SEQUENCE.",
+            "exampleCode": "hero.moveRight();\nhero.collect();\nhero.moveDown();\nhero.collect();",
+            "goal": "Collect all gems by sequencing movement and collect commands",
+            "tip": "Write out each step: move, collect, move, collect — your hero will follow exactly!"
+          }
+        },
+        {
+          "id": 4,
+          "title": "First Goblin!",
+          "concept": "hero.attack()",
+          "map": [
+            "ttttttttttttttttttttttttttt",
+            "t.........................tt",
+            "t.ppppppppppppppppppppppp.t",
+            "t.pH..C...E.........C..T.p.t",
+            "t.ppppppppppppppppppppppp.t",
+            "t.........................tt",
+            "ttttttttttttttttttttttttttt"
+          ],
+          "objective": "Defeat the goblin (2 hits!), collect BOTH gems, then reach the treasure chest!",
+          "api": "hero.attack();           // attack enemy ahead\nhero.attack(\"right\"); // specify direction",
+          "hint": "Move right until you face the goblin, then call hero.attack(); TWICE to defeat it!",
+          "starterCode": "public class MyHero {\n    public static void main(String[] args) {\n\n        // Collect gem 1 (3 steps)\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.collect();\n\n        // Walk to goblin (3 steps) and attack TWICE\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.attack();\n        hero.attack();\n\n        // Walk to gem 2 (9 steps from col 8)\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.collect();\n\n        // Reach treasure (2 steps)\n        hero.moveRight();\n        hero.moveRight();\n\n    }\n}",
+          "rewards": {
+            "xp": 120,
+            "gold": 25
+          },
+          "winCondition": {
+            "coinsRequired": 2
+          },
+          "dialogue": {
+            "before": [
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "A goblin blocks the path! Time for Lesson 4: hero.attack()!"
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "hero.attack(); makes your hero strike in the direction they face."
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "Move NEXT to the enemy first, then call hero.attack();"
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "Different heroes have different attacks — your class matters!"
+              }
+            ],
+            "win": [
+              {
+                "face": "👺",
+                "who": "Goblin",
+                "text": "Noooo! My gem! You haven't seen the last of us!!"
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "Brilliant! Your first goblin defeated! The forest cheers for you!"
+              }
+            ]
+          },
+          "lesson": {
+            "title": "Lesson 4: Combat",
+            "concept": "hero.attack()",
+            "explanation": "hero.attack() strikes the tile directly ahead of your hero. Get adjacent first!",
+            "exampleCode": "hero.moveRight();\nhero.attack();",
+            "goal": "Defeat the goblin and reach the treasure",
+            "tip": "Your class changes how you attack: Knight = melee, Mage = ranged, Orc = slam!"
+          }
+        },
+        {
+          "id": 5,
+          "title": "The Forest Gate",
+          "concept": "Keys and Doors",
+          "map": [
+            "ttttttttttttttttttttttttttttttttt",
+            "t...............................tt",
+            "t.ppppppppppppppppppppppppp....tt",
+            "t.pH..K...E.....................p.D",
+            "t.ppppppppppppppppppppppppp....tt",
+            "t..............................T.t",
+            "ttttttttttttttttttttttttttttttttt"
+          ],
+          "objective": "Collect the key, defeat the goblin, unlock the door, then reach the treasure!",
+          "api": "hero.collect(); // pick up key\nhero.attack();  // defeat goblin\n// Walk into door = unlocks automatically",
+          "hint": "Get the key, defeat the goblin (2 hits), then walk into the door — it unlocks automatically!",
+          "starterCode": "public class MyHero {\n    public static void main(String[] args) {\n\n        // Collect the key (3 steps)\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.collect();\n\n        // Defeat the goblin (4 steps, then attack twice)\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.attack();\n        hero.attack();\n\n        // Walk through the door (20 steps to door, then down to treasure)\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveRight();\n        hero.moveDown();\n        hero.moveDown();\n        hero.moveDown();\n\n    }\n}",
+          "rewards": {
+            "xp": 140,
+            "gold": 30
+          },
+          "winCondition": {},
+          "dialogue": {
+            "before": [
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "The Ancient Forest Gate! It keeps darkness and goblins out of the deep forest!"
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "Find the golden key, collect it, then walk into the door to unlock it."
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "But a goblin holds the key! Defeat it first, then claim your path!"
+              }
+            ],
+            "win": [
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "The gate opens! You have mastered the basics of the forest code!"
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "Beyond lies the Desert of Decisions — where you learn to THINK with code!"
+              },
+              {
+                "face": "🐸",
+                "who": "Ribbit",
+                "text": "The Whispering Forest believes in you. Press on, young hero!"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Desert of Decisions",
+      "icon": "🏜️",
+      "description": "Master if statements and conditions.",
+      "theme": "desert",
+      "levels": [
+        {
+          "id": 1,
+          "title": "The Fork",
+          "concept": "if ( ) { }",
+          "map": [
+            "RRRRRRRRR",
+            "R.......R",
+            "RH.....TR",
+            "R.......R",
+            "RRRRRRRRR"
+          ],
+          "objective": "Use an if statement to check before moving!",
+          "api": "if (hero.canMoveRight()) {\n    hero.moveRight();\n}",
+          "hint": "if (hero.canMoveRight()) { hero.moveRight(); }",
+          "starterCode": "// Check before moving!\nif (hero.canMoveRight()) {\n    hero.moveRight();\n    hero.moveRight();\n    hero.moveRight();\n    hero.moveRight();\n    hero.moveRight();\n}\n",
+          "rewards": {
+            "xp": 100,
+            "gold": 22
+          },
+          "winCondition": {},
+          "dialogue": {
+            "before": null,
+            "win": null
+          }
+        },
+        {
+          "id": 2,
+          "title": "Two Roads",
+          "concept": "if / else",
+          "map": [
+            "RRRRRRRRRR",
+            "RHR.......",
+            "R.R.......",
+            "R.......TR",
+            "RRRRRRRRRR"
+          ],
+          "objective": "Two paths — one blocked! Use if-else to choose the open route.",
+          "api": "if (hero.canMoveRight()) {\n    hero.moveRight();\n} else {\n    hero.moveDown();\n}",
+          "hint": "Check if right is clear. If blocked, go down!",
+          "starterCode": "// Choose the right path!\nif (hero.canMoveRight()) {\n    hero.moveRight();\n} else {\n    hero.moveDown();\n}\n",
+          "rewards": {
+            "xp": 110,
+            "gold": 26
+          },
+          "winCondition": {},
+          "dialogue": {
+            "before": null,
+            "win": null
+          }
+        },
+        {
+          "id": 3,
+          "title": "Enemy Sensor",
+          "concept": "hero.enemyAhead()",
+          "map": [
+            "RRRRRRRRRRR",
+            "R.........R",
+            "RH..E....TR",
+            "R.........R",
+            "RRRRRRRRRRR"
+          ],
+          "objective": "Check for enemies before moving!",
+          "api": "hero.enemyAhead(\"right\") // true/false\nhero.attack(\"right\")",
+          "hint": "if (hero.enemyAhead(\"right\")) { hero.attack(\"right\"); } else { hero.moveRight(); }",
+          "starterCode": "// Check for enemies!\nhero.moveRight();\nhero.moveRight();\nif (hero.enemyAhead(\"right\")) {\n    hero.attack(\"right\");\n}\nhero.moveRight();\nhero.moveRight();\nhero.moveRight();\nhero.moveRight();\n",
+          "rewards": {
+            "xp": 120,
+            "gold": 28
+          },
+          "winCondition": {},
+          "dialogue": {
+            "before": null,
+            "win": null
+          }
+        },
+        {
+          "id": 4,
+          "title": "Lava Field",
+          "concept": "hero.isDangerous()",
+          "map": [
+            "RRRRRRRRRR",
+            "RH........",
+            "R..LLLLL..",
+            "R.........",
+            "R.......TR",
+            "RRRRRRRRRR"
+          ],
+          "objective": "Lava is deadly! Check isDangerous() before stepping!",
+          "api": "hero.isDangerous(\"right\") // true if lava",
+          "hint": "Before moving down, check: if (!hero.isDangerous(\"down\")) { hero.moveDown(); }",
+          "starterCode": "// Navigate around the lava!\nhero.moveRight();\nhero.moveRight();\nif (!hero.isDangerous(\"down\")) {\n    hero.moveDown();\n}\nhero.moveRight();\nhero.moveRight();\nhero.moveRight();\n",
+          "rewards": {
+            "xp": 130,
+            "gold": 30
+          },
+          "winCondition": {},
+          "dialogue": {
+            "before": null,
+            "win": null
+          }
+        },
+        {
+          "id": 5,
+          "title": "Desert Trial",
+          "concept": "Logic Master",
+          "map": [
+            "RRRRRRRRRRR",
+            "RH.E.......",
+            "R..RRRRRR.R",
+            "R.........KR",
+            "R.LLLLL....R",
+            "R..........R",
+            "RRRRRRRRRRD",
+            "R.........TR",
+            "RRRRRRRRRRR"
+          ],
+          "objective": "Full desert challenge! Use all conditions to reach the treasure.",
+          "api": "// Full API — use all conditions!",
+          "hint": "Plan step by step: enemy check, avoid lava, get key, unlock door.",
+          "starterCode": "// Desert Trial — use all your logic!\n\n",
+          "rewards": {
+            "xp": 200,
+            "gold": 55
+          },
+          "winCondition": {},
+          "dialogue": {
+            "before": null,
+            "win": null
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Loop Mountains",
+      "icon": "⛰️",
+      "description": "Harness the power of loops.",
+      "theme": "dungeon",
+      "levels": [
+        {
+          "id": 1,
+          "title": "March of Soldiers",
+          "concept": "for loop",
+          "map": [
+            "fffffffff",
+            "f.......f",
+            "fH.....Tf",
+            "f.......f",
+            "fffffffff"
+          ],
+          "objective": "Use a for loop instead of repeating moveRight() 7 times!",
+          "api": "for (int i = 0; i < 7; i++) {\n    hero.moveRight();\n}",
+          "hint": "for (int i = 0; i < 7; i++) { hero.moveRight(); }",
+          "starterCode": "// Use a for loop!\nfor (int i = 0; i < 7; i++) {\n    hero.moveRight();\n}\n",
+          "rewards": {
+            "xp": 120,
+            "gold": 28
+          },
+          "winCondition": {},
+          "dialogue": {
+            "before": null,
+            "win": null
+          }
+        },
+        {
+          "id": 2,
+          "title": "Coin Sweep",
+          "concept": "for + collect",
+          "map": [
+            "fffffffffff",
+            "f.........f",
+            "fH.C.C.C.Cf",
+            "f.........f",
+            "f........Tf",
+            "fffffffffff"
+          ],
+          "objective": "Loop and collect all coins!",
+          "api": "for (int i = 0; i < 8; i++) {\n    hero.moveRight();\n    if (hero.onItem(\"coin\")) hero.collect();\n}",
+          "hint": "Loop 8 times: move right, then if on coin, collect!",
+          "starterCode": "// Collect coins as you loop!\nfor (int i = 0; i < 8; i++) {\n    hero.moveRight();\n    if (hero.onItem(\"coin\")) {\n        hero.collect();\n    }\n}\n",
+          "rewards": {
+            "xp": 130,
+            "gold": 30
+          },
+          "winCondition": {
+            "coinsRequired": 4
+          },
+          "dialogue": {
+            "before": null,
+            "win": null
+          }
+        },
+        {
+          "id": 3,
+          "title": "While the Way is Clear",
+          "concept": "while loop",
+          "map": [
+            "fffffffff",
+            "fH......Tf",
+            "fffffffff"
+          ],
+          "objective": "Use a while loop to keep moving until blocked!",
+          "api": "while (hero.canMoveRight()) {\n    hero.moveRight();\n}",
+          "hint": "while (hero.canMoveRight()) { hero.moveRight(); }",
+          "starterCode": "// Keep moving while the path is open!\nwhile (hero.canMoveRight()) {\n    hero.moveRight();\n}\n",
+          "rewards": {
+            "xp": 130,
+            "gold": 30
+          },
+          "winCondition": {},
+          "dialogue": {
+            "before": null,
+            "win": null
+          }
+        },
+        {
+          "id": 4,
+          "title": "Enemy Waves",
+          "concept": "Loop + Attack",
+          "map": [
+            "ffffffffffffffff",
+            "fH.E..E..E..E..Tf",
+            "ffffffffffffffff"
+          ],
+          "objective": "Defeat all enemies in the corridor with a loop!",
+          "api": "while (hero.canMoveRight()) {\n    if (hero.enemyAhead(\"right\")) {\n        hero.attack(\"right\");\n    } else { hero.moveRight(); }\n}",
+          "hint": "Use a while loop — inside, check for enemies and attack before moving!",
+          "starterCode": "// Defeat every enemy with a loop!\nwhile (hero.canMoveRight()) {\n    if (hero.enemyAhead(\"right\")) {\n        hero.attack(\"right\");\n    } else {\n        hero.moveRight();\n    }\n}\n",
+          "rewards": {
+            "xp": 150,
+            "gold": 38
+          },
+          "winCondition": {},
+          "dialogue": {
+            "before": null,
+            "win": null
+          }
+        },
+        {
+          "id": 5,
+          "title": "The Staircase",
+          "concept": "Loop + 2 Moves",
+          "map": [
+            "ffffffffff",
+            "fH.......f",
+            "ff.......f",
+            "fff......f",
+            "ffff.....f",
+            "fffff...Tf",
+            "ffffffffff"
+          ],
+          "objective": "Each step = one right then one down!",
+          "api": "for (int step = 0; step < 4; step++) {\n    hero.moveRight();\n    hero.moveDown();\n}",
+          "hint": "Each stair step = moveRight() + moveDown(). Loop 4 times!",
+          "starterCode": "// Climb the staircase!\nfor (int step = 0; step < 4; step++) {\n    hero.moveRight();\n    hero.moveDown();\n}\n",
+          "rewards": {
+            "xp": 160,
+            "gold": 42
+          },
+          "winCondition": {},
+          "dialogue": {
+            "before": null,
+            "win": null
+          }
+        },
+        {
+          "id": 6,
+          "title": "Mountain Trial",
+          "concept": "Loop Master",
+          "map": [
+            "ffffffffffffffff",
+            "fH.C.E..........f",
+            "f.ffffffffffffffff",
+            "f.f...........E.f",
+            "f.f.fffffffffff.f",
+            "f.f.E...........f",
+            "f.ffffffff......f",
+            "f...........K...f",
+            "fffffffffffffffDf",
+            "f.............T.f",
+            "ffffffffffffffff"
+          ],
+          "objective": "Master challenge — loops and conditions together!",
+          "api": "while(condition){ ... }\nfor(int i=0;i<n;i++){ ... }",
+          "hint": "A while loop with if statements inside handles everything!",
+          "starterCode": "// Mountain Trial!\nwhile (hero.canMoveRight()) {\n    if (hero.enemyAhead(\"right\")) {\n        hero.attack(\"right\");\n    } else {\n        hero.moveRight();\n        if (hero.onItem(\"coin\")) hero.collect();\n    }\n}\n",
+          "rewards": {
+            "xp": 220,
+            "gold": 65
+          },
+          "winCondition": {
+            "coinsRequired": 1
+          },
+          "dialogue": {
+            "before": null,
+            "win": null
+          }
+        }
+      ]
+    }
+  ]
+}
