@@ -285,6 +285,291 @@ export const CC_LESSONS = [
     color: '#34d399',
     speed: 132,
   },
+  // ── Lesson 7 ──
+  {
+    id:      7,
+    title:   'Arrays',
+    concept: 'Storing Lists',
+    frogIntro: [
+      { text: 'Lesson 7 — Arrays! An array holds MULTIPLE values in one variable.' },
+      { text: 'int[] nums = {10, 20, 30}; creates an array of three integers.' },
+      { text: 'nums[0] gives you the FIRST element — arrays start counting at ZERO!' },
+      { text: 'nums.length tells you how many items are inside.' },
+      { text: 'Impostors use wrong brackets or start counting from 1. Stay sharp!' },
+    ],
+    frogWrong: [
+      'Arrays in Java use [] square brackets — not () or {}!',
+      'Remember: the first element is at index 0, not index 1!',
+      'nums(0) would call a method — use nums[0] to get an element!',
+      'int nums[] also works but int[] nums is the preferred Java style!',
+      'nums.size() is for Lists — arrays use nums.length (no parentheses)!',
+    ],
+    frogWin: [
+      { text: 'Superb! Thou hast mastered the art of arrays!' },
+      { text: 'Arrays are like numbered shelves — each item has an index starting from 0.' },
+      { text: 'int[] nums = {10, 20, 30}; — three numbers, indices 0, 1, and 2.' },
+    ],
+    lines: [
+      'public class Main {',
+      '    public static void main(String[] args) {',
+      '        int[] nums = {10, 20, 30};',
+      '        System.out.println(nums[0]);',
+      '        System.out.println(nums.length);',
+      '    }',
+      '}',
+    ],
+    distractors: [
+      'int nums = {10, 20, 30};',
+      '        System.out.println(nums(0));',
+      '        System.out.println(nums[1]);',
+      '        int[] nums = [10, 20, 30];',
+      '        System.out.println(nums.size());',
+    ],
+    output: '10\n3',
+    explanation: 'int[] declares an integer array. Curly braces {} hold the values. nums[0] accesses the first element (10). nums.length returns how many elements are in the array (3).',
+    color: '#fb923c',
+    speed: 135,
+  },
+
+  // ── Lesson 8 ──
+  {
+    id:      8,
+    title:   'String Methods',
+    concept: 'Working with Text',
+    frogIntro: [
+      { text: 'Lesson 8 — String Methods! Strings are objects in Java.' },
+      { text: 'They come with built-in tools called METHODS you can call on them.' },
+      { text: 'name.length() counts the characters. name.toUpperCase() shouts it!' },
+      { text: 'name.charAt(0) grabs a single character by its index.' },
+      { text: 'Impostors forget the dot or mix up method names. Be precise!' },
+    ],
+    frogWrong: [
+      'length() on a String needs parentheses — arrays use .length without them!',
+      'toUpperCase() not toUpper() — Java method names are exact, no shortcuts!',
+      'charAt(0) not charAt[0] — methods use () not []!',
+      'String methods are called with a DOT: name.length() not length(name)!',
+      'Strings start at index 0 — charAt(1) gives the SECOND character!',
+    ],
+    frogWin: [
+      { text: 'Wonderful! String methods are thy new allies!' },
+      { text: 'Every String carries its own toolkit — length, toUpperCase, charAt and more.' },
+      { text: 'Remember: String methods use () — array length does not!' },
+    ],
+    lines: [
+      'public class Main {',
+      '    public static void main(String[] args) {',
+      '        String word = \"quest\";',
+      '        System.out.println(word.length());',
+      '        System.out.println(word.toUpperCase());',
+      '    }',
+      '}',
+    ],
+    distractors: [
+      '        System.out.println(word.length);',
+      '        System.out.println(word.toUpper());',
+      '        System.out.println(word.size());',
+      '        String word = quest;',
+      '        System.out.println(length(word));',
+    ],
+    output: '5\nQUEST',
+    explanation: 'word.length() counts characters in "quest" → 5. word.toUpperCase() returns a new String with every letter capitalised → "QUEST". The original word is unchanged.',
+    color: '#e879f9',
+    speed: 138,
+  },
+
+  // ── Lesson 9 ──
+  {
+    id:      9,
+    title:   'User Input',
+    concept: 'Reading from Scanner',
+    frogIntro: [
+      { text: 'Lesson 9 — Scanner! Programs can READ input from the user.' },
+      { text: 'Import java.util.Scanner at the top — tools must be imported first.' },
+      { text: 'Scanner sc = new Scanner(System.in); connects to the keyboard.' },
+      { text: 'sc.nextLine() waits for the user to type and press Enter.' },
+      { text: 'Always import Scanner before using it — and use System.in, not System.out!' },
+    ],
+    frogWrong: [
+      'You must import java.util.Scanner before using it!',
+      'System.in reads INPUT — System.out is for printing output!',
+      'new Scanner() needs an argument — pass System.in for keyboard input!',
+      'sc.nextLine() reads a whole line — sc.next() only reads one word!',
+      'Scanner lives in java.util — not java.io or java.lang!',
+    ],
+    frogWin: [
+      { text: 'Magnificent! Now thy programs can listen as well as speak!' },
+      { text: 'Scanner is the gateway to interactive programs — import, create, read.' },
+      { text: 'Remember: import first, new Scanner(System.in), then nextLine()!' },
+    ],
+    lines: [
+      'import java.util.Scanner;',
+      'public class Main {',
+      '    public static void main(String[] args) {',
+      '        Scanner sc = new Scanner(System.in);',
+      '        String name = sc.nextLine();',
+      '        System.out.println(\"Hello, \" + name);',
+      '    }',
+      '}',
+    ],
+    distractors: [
+      'import java.io.Scanner;',
+      '        Scanner sc = new Scanner(System.out);',
+      '        Scanner sc = Scanner(System.in);',
+      '        String name = sc.readLine();',
+      '        String name = Scanner.nextLine();',
+    ],
+    output: 'Hello, <user input>',
+    explanation: 'import java.util.Scanner makes the Scanner class available. new Scanner(System.in) connects it to the keyboard. sc.nextLine() reads everything the user types until they press Enter.',
+    color: '#38bdf8',
+    speed: 140,
+  },
+
+  // ── Lesson 10 ──
+  {
+    id:      10,
+    title:   'Return Values',
+    concept: 'Functions that Give Back',
+    frogIntro: [
+      { text: 'Lesson 10 — Return values! Functions can GIVE BACK a result.' },
+      { text: 'int add(int a, int b) promises to return an int.' },
+      { text: 'Inside, return a + b; sends the answer back to the caller.' },
+      { text: 'In main, int result = add(3, 4); captures what comes back.' },
+      { text: 'If you declare int, you MUST return an int — no skipping the return!' },
+    ],
+    frogWrong: [
+      'void functions return nothing — use int (or another type) to return a value!',
+      'The return type comes BEFORE the method name: int add() not add int()!',
+      'You must capture the returned value: int result = add(3, 4);',
+      'return must match the declared type — int method must return an int!',
+      'Parameters go inside the parentheses with their types: int a, int b!',
+    ],
+    frogWin: [
+      { text: 'Brilliant! Thy function reaches back through time to deliver an answer!' },
+      { text: 'int before the method name is thy PROMISE — return keeps that promise.' },
+      { text: 'Functions with return values are the building blocks of complex programs!' },
+    ],
+    lines: [
+      'public class Main {',
+      '    static int add(int a, int b) {',
+      '        return a + b;',
+      '    }',
+      '    public static void main(String[] args) {',
+      '        int result = add(3, 4);',
+      '        System.out.println(result);',
+      '    }',
+      '}',
+    ],
+    distractors: [
+      '    static void add(int a, int b) {',
+      '    static int add(a, b) {',
+      '        return;',
+      '        int result = add();',
+      '        System.out.println(add);',
+    ],
+    output: '7',
+    explanation: 'static int add(...) says this function returns an integer. return a + b; computes 3+4=7 and sends it back. int result = add(3, 4); stores the 7. Then it prints 7.',
+    color: '#facc15',
+    speed: 143,
+  },
+
+  // ── Lesson 11 ──
+  {
+    id:      11,
+    title:   'Else-If Chains',
+    concept: 'Multiple Conditions',
+    frogIntro: [
+      { text: 'Lesson 11 — Else-If! What if there are more than two choices?' },
+      { text: 'else if lets you chain extra conditions after an if.' },
+      { text: 'Only the FIRST true branch runs — the rest are skipped!' },
+      { text: 'A final else catches everything that didn\'t match any condition.' },
+      { text: 'Order matters — place more specific checks BEFORE broader ones!' },
+    ],
+    frogWrong: [
+      'elif is Python — Java spells it "else if" (two words)!',
+      'else if must come AFTER an if block, not standalone!',
+      'The final else has no condition — no parentheses needed!',
+      'Each branch needs its own {} braces — do not omit them!',
+      'elseif (one word) is PHP — Java uses "else if" with a space!',
+    ],
+    frogWin: [
+      { text: 'Excellent decision-tree mastery!' },
+      { text: 'if → else if → else is the ladder of choices in Java.' },
+      { text: 'Only one branch fires — the first one whose condition is true.' },
+    ],
+    lines: [
+      'public class Main {',
+      '    public static void main(String[] args) {',
+      '        int n = 7;',
+      '        if (n > 10) {',
+      '            System.out.println(\"Big\");',
+      '        } else if (n > 5) {',
+      '            System.out.println(\"Medium\");',
+      '        } else {',
+      '            System.out.println(\"Small\");',
+      '        }',
+      '    }',
+      '}',
+    ],
+    distractors: [
+      '        elif (n > 5) {',
+      '        elseif (n > 5) {',
+      '        else if n > 5 {',
+      '        } else (n > 5) {',
+      '            System.out.println(\"Tiny\");',
+    ],
+    output: 'Medium',
+    explanation: 'n is 7. n > 10 is false (7 is not greater than 10). n > 5 is true (7 is greater than 5), so "Medium" prints. The else block is skipped because a branch already matched.',
+    color: '#4ade80',
+    speed: 148,
+  },
+
+  // ── Lesson 12 — Boss Level ──
+  {
+    id:      12,
+    title:   'Array + Loop',
+    concept: 'Combining Skills',
+    frogIntro: [
+      { text: 'BOSS LEVEL! Combining Arrays and For Loops — the ultimate duo.' },
+      { text: 'Arrays store data. Loops process every element automatically.' },
+      { text: 'for (int i = 0; i < nums.length; i++) walks every index.' },
+      { text: 'nums[i] inside the loop accesses each element in turn.' },
+      { text: 'This pattern — loop + array — is the foundation of almost all programs!' },
+    ],
+    frogWrong: [
+      'nums.length (no brackets) gives the count — use that as your loop limit!',
+      'Use nums[i] with the loop variable i — not nums[0] every time!',
+      'i < nums.length stops AT the last valid index — i <= nums.length causes an error!',
+      'The array declaration int[] goes BEFORE the loop, not inside it!',
+      'Combining arrays and loops is the key pattern — do not separate them!',
+    ],
+    frogWin: [
+      { text: 'LEGENDARY! Thou hast mastered the array-loop combination!' },
+      { text: 'This pattern — declare array, loop with length, access with index — is everywhere in real code.' },
+      { text: 'Thou art no longer an apprentice. Thou art a coder of the Whispering Forest!' },
+      { text: 'From Hello World to loops and arrays — what a journey!' },
+    ],
+    lines: [
+      'public class Main {',
+      '    public static void main(String[] args) {',
+      '        int[] nums = {5, 10, 15};',
+      '        for (int i = 0; i < nums.length; i++) {',
+      '            System.out.println(nums[i]);',
+      '        }',
+      '    }',
+      '}',
+    ],
+    distractors: [
+      '        int nums = {5, 10, 15};',
+      '        for (int i = 0; i <= nums.length; i++) {',
+      '        for (int i = 1; i < nums.length; i++) {',
+      '            System.out.println(nums[0]);',
+      '        int[] nums = [5, 10, 15];',
+    ],
+    output: '5\n10\n15',
+    explanation: 'int[] nums = {5, 10, 15} stores three numbers. The for loop runs while i < 3 (nums.length). Each time, nums[i] prints: nums[0]=5, nums[1]=10, nums[2]=15.',
+    color: '#c084fc',
+    speed: 155,
+  },
 ];
 
 // ─── Language variants ────────────────────────────────────────────────────────
@@ -1029,7 +1314,7 @@ export default function CodingCatcher({ onBack }) {
         <div style={S.modeToggle}>
           {[
             { id: 'builder', icon: '⌨', label: 'Code Builder', desc: 'Catch falling blocks' },
-            { id: 'bubble',  icon: '🫧', label: 'Bubble Mode',  desc: 'Click glowing bubbles' },
+            { id: 'bubble',  icon: '🫧', label: 'Code Popper',  desc: 'Click glowing bubbles' },
           ].map(m => (
             <div
               key={m.id}
@@ -1049,16 +1334,36 @@ export default function CodingCatcher({ onBack }) {
         </div>
 
         {playMode === 'bubble' ? (
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
-            <p style={{ ...S.subtitle, maxWidth: 440, textAlign: 'center' }}>
-              Bubbles drift across the screen. Click the correct code bubbles in order to build the program!
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, width: '100%' }}>
+            <p style={{ ...S.subtitle, maxWidth: 480, textAlign: 'center', marginBottom: 4 }}>
+              Bubbles drift across the screen. Click the glowing code bubbles in the correct order to build the program!
             </p>
-            <button
-              style={{ ...S.btn, borderColor: '#60a5fa', color: '#93c5fd', boxShadow: '0 0 18px rgba(96,165,250,0.25)', padding: '12px 36px', fontSize: 13 }}
-              onClick={() => setScreen('bubble')}
-            >
-              🫧 Enter Bubble Mode
-            </button>
+            <div style={S.lessonGrid}>
+              {CC_LESSONS.map((ls, i) => {
+                const unlocked = true; // All levels unlocked in Code Popper
+                return (
+                  <div
+                    key={ls.id}
+                    style={{
+                      ...S.lessonCard,
+                      borderColor: ls.color + '80',
+                      cursor: 'pointer',
+                    }}
+                    onClick={() => {
+                      setLessonIdx(i);
+                      CC.lvIdx = i;
+                      setScreen('bubble');
+                    }}
+                  >
+                    <div style={{ ...S.lessonNum, color: ls.color }}>L{ls.id}</div>
+                    <div style={S.lessonTitle}>{ls.title}</div>
+                    <div style={S.lessonConcept}>{ls.concept}</div>
+                    {i === 11 && <div style={{ ...S.lessonBadge, background: ls.color + '22', color: ls.color }}>BOSS</div>}
+                    {i === 0 && <div style={{ ...S.lessonBadge, background: ls.color + '22', color: ls.color }}>START HERE</div>}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         ) : (
           <div style={S.lessonGrid}>
@@ -1698,7 +2003,7 @@ const S = {
   },
 };
 
-// ─── Bubble Mode ──────────────────────────────────────────────────────────────
+// ─── Code Popper ──────────────────────────────────────────────────────────────
 // Self-contained component: glowing code bubbles drift across a dark canvas.
 // Click correct bubbles in order to build the program.
 // Uses RAF for smooth animation — no React state inside the loop.
@@ -1717,16 +2022,19 @@ function BubbleMode({ lesson, lessonIdx, allLessons, onSelectLesson, onBack }) {
   const stateRef    = useRef(null);
   const rafRef      = useRef(null);
 
-  const [built,    setBuilt]    = useState([]);
-  const [score,    setScore]    = useState(0);
-  const [lives,    setLives]    = useState(3);
-  const [combo,    setCombo]    = useState(0);
-  const [feedback, setFeedback] = useState(null);
-  const [won,      setWon]      = useState(false);
-  const [showLevels, setShowLevels] = useState(false); // level picker overlay
+  const [built,      setBuilt]      = useState([]);
+  const [score,      setScore]      = useState(0);
+  const [lives,      setLives]      = useState(3);
+  const [combo,      setCombo]      = useState(0);
+  const [feedback,   setFeedback]   = useState(null);
+  const [won,        setWon]        = useState(false);
+  const [showIntro,  setShowIntro]  = useState(true);   // objective overlay
+  const [step,       setStep]       = useState(0);      // current step progress
+  const [showLevels, setShowLevels] = useState(false);
 
   const feedbackTimerRef = useRef(null);
   const wonRef           = useRef(false);
+  const nextNeededRef    = useRef(0);  // synced each click for RAF highlight
 
   // Defensive: always have valid lesson data
   const safeLesson  = lesson || (allLessons && allLessons[0]) || CC_LESSONS[0];
@@ -1740,22 +2048,28 @@ function BubbleMode({ lesson, lessonIdx, allLessons, onSelectLesson, onBack }) {
 
   function calcRadius(text) {
     const ctx2 = offscreen.current.getContext('2d');
-    // Start at fontSize 12, measure, size bubble to fit with 20px padding each side
     const fontSize = 12;
     ctx2.font = `600 ${fontSize}px 'Fira Code', monospace`;
     const textW = ctx2.measureText(text.trim()).width;
-    const needed = textW / 2 + 22;   // half-width + padding = minimum radius
-    return Math.max(42, Math.min(80, needed)); // clamp 42–80px
+    // For multi-line split, estimate worst-case single line is ~60% of full text
+    const effectiveW = text.length > 18 ? textW * 0.6 : textW;
+    const needed = effectiveW / 2 + 26;
+    return Math.max(44, Math.min(92, needed)); // clamp 44–92px (increased max for long lines)
   }
 
+  // Show a sliding window: next 4 uncaught lines + up to 4 distractors = max ~8 on screen
   function buildPool(caughtCount) {
     const pool = [];
+    const WINDOW = 4;  // how many upcoming correct lines to show at once
     lines.forEach((text, idx) => {
-      if (idx < caughtCount) return;
+      if (idx < caughtCount) return;            // already caught
+      if (idx >= caughtCount + WINDOW) return;  // not in window yet
       const col = BUBBLE_COLORS[idx % BUBBLE_COLORS.length];
       pool.push({ text, correctIdx: idx, isDistractor: false, col });
     });
-    distractors.forEach((text) => {
+    // Pick up to 4 distractors randomly each refresh to keep it fresh
+    const shuffled = [...distractors].sort(() => Math.random() - 0.5).slice(0, 4);
+    shuffled.forEach(text => {
       pool.push({ text, correctIdx: -1, isDistractor: true, col: WRONG_COLOR });
     });
     return pool;
@@ -1796,7 +2110,9 @@ function BubbleMode({ lesson, lessonIdx, allLessons, onSelectLesson, onBack }) {
     if (!W || !H) return [];
     const pool    = buildPool(caughtCount);
     const bubbles = [];
-    pool.forEach(p => bubbles.push(makeBubble(W, H, p, bubbles)));
+    // Hard cap: max 8 bubbles on screen at once to avoid clutter
+    const capped = pool.slice(0, 8);
+    capped.forEach(p => bubbles.push(makeBubble(W, H, p, bubbles)));
     return bubbles;
   }
 
@@ -1809,11 +2125,16 @@ function BubbleMode({ lesson, lessonIdx, allLessons, onSelectLesson, onBack }) {
     stateRef.current = {
       bubbles: initBubbles(W, H, 0),
       caught: [],
+      particles: [],    // pop burst particles
       score: 0, lives: 3, combo: 0,
       flashColor: '', flashAlpha: 0,
+      shakeT: 0,        // wrong-click shake timer
       W, H,
     };
-    wonRef.current = false;
+    wonRef.current    = false;
+    nextNeededRef.current = 0;
+    setStep(0);
+    setShowIntro(true); // show objective every new level
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lessonIdx]);
 
@@ -1832,23 +2153,35 @@ function BubbleMode({ lesson, lessonIdx, allLessons, onSelectLesson, onBack }) {
       const s = stateRef.current;
       const { W, H } = s;
 
-      // Move bubbles
+      // Move bubbles — gentler drift
       s.bubbles.forEach(b => {
-        if (!b.alive) { if (b.popT > 0) b.popT = Math.max(0, b.popT - dt * 3); return; }
-        b.phase += dt * 0.6;
-        b.x += b.vx * dt + Math.sin(b.phase * 0.7) * 18 * dt;
-        b.y += b.vy * dt + Math.cos(b.phase * 0.5) * 12 * dt;
-        // Soft bounce off edges
-        if (b.x - b.r < 0)   { b.x = b.r;     b.vx = Math.abs(b.vx); }
-        if (b.x + b.r > W)   { b.x = W - b.r; b.vx = -Math.abs(b.vx); }
-        if (b.y - b.r < 0)   { b.y = b.r;     b.vy = Math.abs(b.vy); }
-        if (b.y + b.r > H)   { b.y = H - b.r; b.vy = -Math.abs(b.vy); }
+        if (!b.alive) { if (b.popT > 0) b.popT = Math.max(0, b.popT - dt * 2.5); return; }
+        b.phase += dt * 0.5;
+        b.x += b.vx * dt + Math.sin(b.phase * 0.6) * 14 * dt;
+        b.y += b.vy * dt + Math.cos(b.phase * 0.45) * 10 * dt;
+        if (b.x - b.r < 0)   { b.x = b.r;     b.vx =  Math.abs(b.vx) * 0.9; }
+        if (b.x + b.r > W)   { b.x = W - b.r; b.vx = -Math.abs(b.vx) * 0.9; }
+        if (b.y - b.r < 0)   { b.y = b.r;     b.vy =  Math.abs(b.vy) * 0.9; }
+        if (b.y + b.r > H)   { b.y = H - b.r; b.vy = -Math.abs(b.vy) * 0.9; }
       });
 
-      // Flash decay
-      if (s.flashAlpha > 0) s.flashAlpha = Math.max(0, s.flashAlpha - dt * 3);
+      // Update pop particles
+      if (!s.particles) s.particles = [];
+      s.particles = s.particles.filter(p => {
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        p.vy += 60 * dt;
+        p.life -= dt * 1.8;
+        return p.life > 0;
+      });
 
-      // Draw
+      // Flash + shake decay
+      if (s.flashAlpha > 0) s.flashAlpha = Math.max(0, s.flashAlpha - dt * 3);
+      if (s.shakeT > 0)     s.shakeT    = Math.max(0, s.shakeT - dt * 4);
+
+      // Draw — apply screen shake offset on wrong click
+      const shakeX = s.shakeT > 0 ? Math.sin(now * 0.08) * s.shakeT * 8 : 0;
+      const shakeY = s.shakeT > 0 ? Math.cos(now * 0.06) * s.shakeT * 5 : 0;
+
       ctx.clearRect(0, 0, W, H);
 
       // Background gradient
@@ -1864,10 +2197,18 @@ function BubbleMode({ lesson, lessonIdx, allLessons, onSelectLesson, onBack }) {
       for (let gx = 0; gx < W; gx += 80) { ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,H); ctx.stroke(); }
       for (let gy = 0; gy < H; gy += 80) { ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(W,gy); ctx.stroke(); }
 
+      ctx.save();
+      ctx.translate(shakeX, shakeY);
+
+      // Which bubble is the "next needed" one — highlight it specially
+      const nextIdx = nextNeededRef.current;
+
       // Draw bubbles
       s.bubbles.forEach(b => {
-        const alpha = b.alive ? 1 : Math.max(0, 1 - (1 - b.popT));
-        const scale = b.alive ? 1 : (1 + (1 - b.popT) * 0.4);
+        // Pop animation: scale up then fade
+        const popProgress = 1 - b.popT; // 0=just popped, 1=fully gone
+        const alpha = b.alive ? 1 : Math.max(0, b.popT);
+        const scale = b.alive ? 1 : (1 + popProgress * 0.5);
         if (alpha <= 0) return;
 
         ctx.save();
@@ -1875,59 +2216,103 @@ function BubbleMode({ lesson, lessonIdx, allLessons, onSelectLesson, onBack }) {
         ctx.scale(scale, scale);
         ctx.globalAlpha = alpha;
 
-        const pulse = b.alive ? (Math.sin(b.phase * 2) * 0.15 + 0.85) : 1;
+        const pulse = b.alive ? (Math.sin(b.phase * 2) * 0.18 + 0.82) : 1;
 
-        // Outer glow
+        // Is this the NEXT needed bubble? Draw extra highlight ring
+        const isNext = b.alive && !b.isDistractor && b.correctIdx === nextIdx;
+
+        if (isNext) {
+          // Pulsing outer ring to guide player
+          const ringPulse = Math.sin(now * 0.005) * 0.5 + 0.5;
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth   = 2.5;
+          ctx.globalAlpha = alpha * (0.4 + ringPulse * 0.5);
+          ctx.shadowColor = '#ffffff';
+          ctx.shadowBlur  = 18;
+          ctx.beginPath(); ctx.arc(0, 0, b.r + 6, 0, Math.PI * 2); ctx.stroke();
+          ctx.shadowBlur  = 0;
+          ctx.globalAlpha = alpha;
+        }
+
+        // Outer glow — brighter for next bubble
         ctx.shadowColor = b.col.glow;
-        ctx.shadowBlur  = 22 * pulse;
+        ctx.shadowBlur  = isNext ? 32 : (22 * pulse);
 
-        // Bubble fill (translucent)
+        // Bubble fill
         const grad = ctx.createRadialGradient(-b.r*0.3, -b.r*0.3, 0, 0, 0, b.r);
-        grad.addColorStop(0, b.col.glow + '28');
+        grad.addColorStop(0, b.col.glow + (isNext ? '40' : '28'));
         grad.addColorStop(0.6, b.col.glow + '12');
-        grad.addColorStop(1, b.col.glow + '06');
+        grad.addColorStop(1, b.col.glow + '05');
         ctx.fillStyle = grad;
         ctx.beginPath(); ctx.arc(0, 0, b.r, 0, Math.PI * 2); ctx.fill();
 
         // Border ring
         ctx.strokeStyle = b.col.border;
-        ctx.lineWidth   = b.alive ? (2 + pulse * 1) : 3;
+        ctx.lineWidth   = b.alive ? (isNext ? 3 : 2 + pulse) : 3;
         ctx.shadowBlur  = 14 * pulse;
         ctx.beginPath(); ctx.arc(0, 0, b.r, 0, Math.PI * 2); ctx.stroke();
         ctx.shadowBlur = 0;
 
-        // Highlight
-        ctx.fillStyle = 'rgba(255,255,255,0.12)';
-        ctx.beginPath(); ctx.arc(-b.r * 0.28, -b.r * 0.32, b.r * 0.28, 0, Math.PI * 2); ctx.fill();
+        // Specular highlight
+        ctx.fillStyle = 'rgba(255,255,255,0.13)';
+        ctx.beginPath(); ctx.arc(-b.r * 0.28, -b.r * 0.32, b.r * 0.26, 0, Math.PI * 2); ctx.fill();
 
-        // ── Text: always show full string, font scales to fit ──
+        // ── Text: multi-line support, no truncation ────────────────────────
         if (b.alive) {
-          const txt        = b.text.trim();
-          const innerR     = b.r - 10;  // inner usable radius (10px padding)
-          const maxTextW   = innerR * 1.85;
+          const txt     = b.text.trim();
+          const innerR  = b.r - 14;  // 14px padding each side
+          const maxW    = innerR * 1.85;
 
-          // Find largest font that fits: start at 13px, step down
-          let fontSize = 13;
+          // Try single line first (most common)
+          let fontSize = 12;
           ctx.font = `600 ${fontSize}px 'Fira Code', monospace`;
-          while (ctx.measureText(txt).width > maxTextW && fontSize > 8) {
-            fontSize -= 0.5;
-            ctx.font = `600 ${fontSize}px 'Fira Code', monospace`;
-          }
+          const singleW = ctx.measureText(txt).width;
 
-          ctx.textAlign    = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillStyle    = b.col.text;
-          ctx.shadowColor  = b.col.glow;
-          ctx.shadowBlur   = 6;
-          ctx.fillText(txt, 0, 0);  // always full text, never "…"
+          if (singleW <= maxW) {
+            // Fits on one line — render centred
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillStyle = b.col.text;
+            ctx.shadowColor = b.col.glow; ctx.shadowBlur = 5;
+            ctx.fillText(txt, 0, 0);
+          } else {
+            // Split at natural break (space or dot) into two lines
+            let line1 = txt, line2 = '';
+            const mid = Math.floor(txt.length / 2);
+            // Find a split point near the middle
+            let splitAt = -1;
+            for (let d = 0; d < 15; d++) {
+              if (mid - d >= 0 && (txt[mid-d] === ' ' || txt[mid-d] === '.')) { splitAt = mid - d; break; }
+              if (mid + d < txt.length && (txt[mid+d] === ' ' || txt[mid+d] === '.')) { splitAt = mid + d + 1; break; }
+            }
+            if (splitAt > 0) {
+              line1 = txt.slice(0, splitAt).trimEnd();
+              line2 = txt.slice(splitAt).trimStart();
+            } else {
+              // Hard split at midpoint
+              line1 = txt.slice(0, mid);
+              line2 = txt.slice(mid);
+            }
+            // Scale font until both lines fit
+            while ((ctx.measureText(line1).width > maxW || ctx.measureText(line2).width > maxW) && fontSize > 7) {
+              fontSize -= 0.5;
+              ctx.font = `600 ${fontSize}px 'Fira Code', monospace`;
+            }
+            const lineH = fontSize * 1.35;
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillStyle = b.col.text;
+            ctx.shadowColor = b.col.glow; ctx.shadowBlur = 5;
+            ctx.fillText(line1, 0, -lineH / 2);
+            ctx.fillText(line2, 0,  lineH / 2);
+          }
           ctx.shadowBlur = 0;
 
-          // Distractor ✕ badge — top-right outside text area
+          // ✕ badge on distractors
           if (b.isDistractor) {
-            ctx.font      = `bold ${Math.max(9, b.r * 0.22)}px sans-serif`;
+            ctx.font      = `bold ${Math.max(8, b.r * 0.22)}px sans-serif`;
             ctx.fillStyle = '#f87171';
             ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 5;
-            ctx.fillText('✕', b.r * 0.6, -b.r * 0.6);
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText('✕', b.r * 0.62, -b.r * 0.62);
             ctx.shadowBlur = 0;
           }
         }
@@ -1935,6 +2320,17 @@ function BubbleMode({ lesson, lessonIdx, allLessons, onSelectLesson, onBack }) {
         ctx.restore();
         ctx.globalAlpha = 1;
       });
+
+      // Draw pop particles (drawn OVER bubbles)
+      (s.particles || []).forEach(p => {
+        ctx.globalAlpha = Math.max(0, p.life * 0.9);
+        ctx.fillStyle   = p.color;
+        ctx.shadowColor = p.color; ctx.shadowBlur = 5;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+
+      ctx.restore(); // end shake
 
       // Screen flash
       if (s.flashAlpha > 0) {
@@ -1970,35 +2366,62 @@ function BubbleMode({ lesson, lessonIdx, allLessons, onSelectLesson, onBack }) {
     const nextNeeded = lines.findIndex((_, i) => !s.caught.includes(i));
 
     if (!hit.isDistractor && hit.correctIdx === nextNeeded) {
-      // ── Correct ──
+      // ── Correct pop ──
       hit.alive = false; hit.popT = 1;
       s.caught  = [...s.caught, hit.correctIdx];
       s.combo++;
       const bonus = s.combo >= 3 ? s.combo * 60 : 100;
       s.score += bonus;
-      s.flashColor = '#22c55e'; s.flashAlpha = 0.14;
+      s.flashColor = '#22c55e'; s.flashAlpha = 0.12;
+
+      // Pop particle burst from bubble centre
+      if (!s.particles) s.particles = [];
+      for (let i = 0; i < 12; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 80 + Math.random() * 140;
+        s.particles.push({
+          x: hit.x, y: hit.y,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40,
+          r: 2 + Math.random() * 3,
+          life: 0.7 + Math.random() * 0.4,
+          color: hit.col.glow,
+        });
+      }
+
+      // Advance step counter + update nextNeededRef
+      const newCaught = s.caught.length;
+      nextNeededRef.current = lines.findIndex((_, i) => !s.caught.includes(i));
+      setStep(newCaught);
 
       setBuilt(prev => [...prev, hit.text]);
       setScore(s.score); setCombo(s.combo);
       showFeedback(s.combo >= 3 ? `🔥 x${s.combo}! +${bonus}` : `✓ +${bonus}`, true);
 
-      if (s.caught.length >= lines.length) {
+      if (newCaught >= lines.length) {
         wonRef.current = true;
         setWon(true);
         return;
       }
-      // Refresh bubble pool with next set
+      // Refresh bubble pool with next set after pop animation
       const W = s.W, H = s.H;
       setTimeout(() => {
         if (!stateRef.current) return;
         stateRef.current.bubbles = initBubbles(W, H, stateRef.current.caught.length);
+        nextNeededRef.current = stateRef.current.caught.length;
       }, 600);
 
     } else {
-      // ── Wrong ──
+      // ── Wrong click — shake + red flash + particle burst ──
       s.lives = Math.max(0, s.lives - 1);
       s.combo = 0;
+      s.shakeT = 0.35;  // trigger screen shake
       s.flashColor = '#ef4444'; s.flashAlpha = 0.28;
+      // 6 red fragments spray out from the bubble
+      if (!s.particles) s.particles = [];
+      for (let i = 0; i < 6; i++) {
+        const a = Math.random() * Math.PI * 2;
+        s.particles.push({ x: hit.x, y: hit.y, vx: Math.cos(a)*55, vy: Math.sin(a)*55-15, r: 2, life: 0.45, color: '#ef4444' });
+      }
       setLives(s.lives); setCombo(0);
       const msg = hit.isDistractor
         ? '🐸 That line does not belong here!'
@@ -2017,31 +2440,60 @@ function BubbleMode({ lesson, lessonIdx, allLessons, onSelectLesson, onBack }) {
   function handleRestart() {
     if (!stateRef.current || !canvasRef.current) return;
     const { W, H } = stateRef.current;
-    stateRef.current.bubbles  = initBubbles(W, H, 0);
-    stateRef.current.caught   = [];
-    stateRef.current.score    = 0;
-    stateRef.current.lives    = 3;
-    stateRef.current.combo    = 0;
+    stateRef.current.bubbles    = initBubbles(W, H, 0);
+    stateRef.current.caught     = [];
+    stateRef.current.particles  = [];
+    stateRef.current.score      = 0;
+    stateRef.current.lives      = 3;
+    stateRef.current.combo      = 0;
     stateRef.current.flashAlpha = 0;
-    wonRef.current = false;
-    setBuilt([]); setScore(0); setLives(3); setCombo(0);
-    setFeedback(null); setWon(false);
+    stateRef.current.shakeT     = 0;
+    wonRef.current        = false;
+    nextNeededRef.current = 0;
+    setBuilt([]); setScore(0); setLives(3); setCombo(0); setStep(0);
+    setFeedback(null); setWon(false); setShowIntro(true);
   }
 
   return (
     <div style={BS.screen}>
-      {/* Level selector overlay */}
+      {/* ── OBJECTIVE INTRO OVERLAY ── shown once per level ── */}
+      {showIntro && !showLevels && (
+        <div style={BS.introOverlay}>
+          <div style={BS.introBox}>
+            <div style={{ fontSize: 36, marginBottom: 8 }}>🫧</div>
+            <div style={BS.introTitle}>OBJECTIVE</div>
+            <p style={BS.introBody}>
+              Pop the correct code bubbles <strong>in order</strong> to build the program.
+            </p>
+            <p style={{ ...BS.introBody, marginTop: 4, color: '#fca5a5' }}>
+              Avoid <strong style={{ color: '#f87171' }}>red ✕ bubbles</strong> — those are wrong lines!
+            </p>
+            <div style={{ marginTop: 10, padding: '8px 14px', background: 'rgba(96,165,250,0.1)', border: '1px solid rgba(96,165,250,0.3)', borderRadius: 6, fontFamily: "'Fira Code',monospace", fontSize: 12, color: '#93c5fd' }}>
+              🎯 Build: <em style={{ color: '#c8d8f0' }}>{safeLesson.title}</em> — {lines.length} lines to catch
+            </div>
+            <div style={{ fontFamily: "'EB Garamond',serif", fontSize: 13, fontStyle: 'italic', color: 'rgba(160,180,210,0.55)', marginTop: 10 }}>
+              💡 The pulsing bubble is always your next target
+            </div>
+            <button
+              style={{ ...BS.btn, borderColor: lessonColor, color: lessonColor, marginTop: 16, padding: '10px 36px', fontSize: 13, boxShadow: `0 0 18px ${lessonColor}44` }}
+              onClick={() => setShowIntro(false)}
+            >
+              🫧 Start Popping!
+            </button>
+          </div>
+        </div>
+      )}
       {showLevels && allLessons && (
-        <div style={{ position: 'fixed', inset: 0, background: 'rgba(2,4,10,0.88)', zIndex: 50, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(2,4,10,0.92)', zIndex: 50, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, padding: 24 }}>
           <div style={{ fontFamily: "'Cinzel',serif", fontSize: 18, color: '#e8f0ff', letterSpacing: '0.12em' }}>SELECT LEVEL</div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, maxWidth: 640, justifyContent: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 120px)', gap: 10, maxHeight: 'calc(100vh - 140px)', overflowY: 'auto', padding: '4px 2px' }}>
             {allLessons.map((ls, i) => {
               const isActive = i === lessonIdx;
               return (
                 <div
                   key={ls.id}
                   style={{
-                    width: 110, padding: '10px 8px', borderRadius: 8,
+                    padding: '10px 8px', borderRadius: 8,
                     border: `1px solid ${isActive ? ls.color : ls.color + '50'}`,
                     background: isActive ? ls.color + '18' : 'rgba(10,16,30,0.8)',
                     cursor: 'pointer', textAlign: 'center',
@@ -2075,7 +2527,7 @@ function BubbleMode({ lesson, lessonIdx, allLessons, onSelectLesson, onBack }) {
         <button style={BS.backBtn} onClick={onBack}>◀ Back</button>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <span style={{ fontFamily: "'Cinzel',serif", fontSize: 11, fontWeight: 700, color: '#93c5fd', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
-            🫧 Bubble Mode
+            🫧 Code Popper
           </span>
           {/* Level badge — click to switch level */}
           <button
@@ -2107,6 +2559,17 @@ function BubbleMode({ lesson, lessonIdx, allLessons, onSelectLesson, onBack }) {
 
         {/* LEFT: bubble canvas */}
         <div style={BS.canvasCol}>
+          {/* Step progress bar */}
+          <div style={BS.stepBar}>
+            <span style={BS.stepLabel}>✓ {step} / {lines.length}</span>
+            <div style={BS.stepTrack}>
+              <div style={{ ...BS.stepFill, width: `${lines.length ? (step / lines.length) * 100 : 0}%`, background: lessonColor }} />
+            </div>
+            <span style={{ ...BS.stepLabel, color: 'rgba(160,180,210,0.4)' }}>
+              {step < lines.length ? `Pop line ${step + 1} next` : '🎉 All caught!'}
+            </span>
+          </div>
+
           <canvas
             ref={canvasRef}
             width={760}
@@ -2114,7 +2577,7 @@ function BubbleMode({ lesson, lessonIdx, allLessons, onSelectLesson, onBack }) {
             style={BS.canvas}
             onClick={handleCanvasClick}
           />
-          <div style={BS.hint}>Click the correct code bubbles in order — avoid the ✕ ones!</div>
+          <div style={BS.hint}>Click the correct code bubbles in order — avoid the ✕ ones! The pulsing bubble is your next target.</div>
         </div>
 
         {/* RIGHT: program builder */}
@@ -2205,7 +2668,7 @@ function BubbleMode({ lesson, lessonIdx, allLessons, onSelectLesson, onBack }) {
   );
 }
 
-// ─── Bubble Mode styles ───────────────────────────────────────────────────────
+// ─── Code Popper styles ───────────────────────────────────────────────────────
 const BS = {
   screen: { position: 'fixed', inset: 0, display: 'flex', flexDirection: 'column', background: '#040810', overflow: 'hidden', animation: 'fadeIn 0.3s ease' },
   header: { display: 'flex', alignItems: 'center', gap: 14, padding: '8px 16px', background: 'rgba(5,10,24,0.95)', borderBottom: '1px solid rgba(30,50,90,0.8)', flexShrink: 0 },
@@ -2214,7 +2677,17 @@ const BS = {
   body: { display: 'grid', gridTemplateColumns: '1fr 300px', gap: 10, flex: 1, minHeight: 0, padding: '10px 14px 12px', overflow: 'hidden' },
   canvasCol: { display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0 },
   canvas: { display: 'block', width: '100%', height: 'auto', borderRadius: 8, border: '1px solid rgba(30,50,90,0.8)', cursor: 'crosshair', maxHeight: 500 },
-  hint: { fontFamily: "'EB Garamond',serif", fontSize: 11, fontStyle: 'italic', color: 'rgba(100,130,180,0.5)', textAlign: 'center' },
+  hint: { fontFamily: "'EB Garamond',serif", fontSize: 11, fontStyle: 'italic', color: 'rgba(100,130,180,0.45)', textAlign: 'center' },
+  // Step progress bar
+  stepBar: { display: 'flex', alignItems: 'center', gap: 8, padding: '4px 2px', flexShrink: 0 },
+  stepLabel: { fontFamily: "'Cinzel',serif", fontSize: 9, letterSpacing: '0.1em', color: 'rgba(160,180,210,0.55)', whiteSpace: 'nowrap', textTransform: 'uppercase' },
+  stepTrack: { flex: 1, height: 5, background: 'rgba(30,50,90,0.6)', borderRadius: 3, overflow: 'hidden' },
+  stepFill: { height: '100%', borderRadius: 3, transition: 'width 0.4s ease' },
+  // Objective intro overlay
+  introOverlay: { position: 'fixed', inset: 0, background: 'rgba(2,5,16,0.92)', zIndex: 60, display: 'flex', alignItems: 'center', justifyContent: 'center' },
+  introBox: { background: 'rgba(8,14,32,0.98)', border: '1px solid rgba(96,165,250,0.25)', borderRadius: 12, padding: '32px 36px', maxWidth: 460, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 6 },
+  introTitle: { fontFamily: "'Cinzel Decorative','Cinzel',serif", fontSize: 18, color: '#e8f0ff', letterSpacing: '0.15em', marginBottom: 4 },
+  introBody: { fontFamily: "'EB Garamond',serif", fontSize: 15, color: 'rgba(200,220,240,0.8)', lineHeight: 1.6, margin: 0 },
   panel: { display: 'flex', flexDirection: 'column', background: '#06080f', border: '1px solid rgba(30,50,90,0.9)', borderRadius: 8, overflow: 'hidden' },
   panelHdr: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#040710', borderBottom: '1px solid rgba(30,50,90,0.8)', padding: '8px 12px', flexShrink: 0 },
   panelTitle: { fontFamily: "'Cinzel',serif", fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', color: 'rgba(160,180,210,0.7)', textTransform: 'uppercase' },
